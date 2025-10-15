@@ -157,4 +157,45 @@ struct lws_conn {
 
 
   https://libwebsockets.org/lws-api-doc-main/html/md_READMEs_2README_8lifecycle.html#autotoc_md292 <- 이벤트 다루기
+  https://libwebsockets.org/lws-api-doc-main/html/md_READMEs_2README_8coding.html#vhosts <- vhost 관련
+  https://libwebsockets.org/lws-api-doc-main/html/group__service.html <- 이벤트관련 epoll() 
 }
+
+
+
+lws_sorted_usec_list / lws_sul로 부르지만 같은 개념):
+
+struct lws_sorted_usec_list {
+
+struct lws_dll2 list; — 내부 정렬 리스트(링크) 노드
+
+lws_usec_t us; — 깨울 시각(모노토닉, usec)
+
+sul_cb_t cb; — 타이머 만기 시 호출될 콜백 함수 포인터
+
+uint32_t latency_us; — 지연 측정/디버깅 용 필드
+
+}
+
+
+
+
+int poll(struct pollfd *fds, int nfds, int timeout);
+ 
+#define LWS_POLLHUP (0x18)
+#define LWS_POLLIN (1)
+#define LWS_POLLOUT (4)
+#else
+struct lws_pollfd;
+struct sockaddr_in;
+#endif
+#else
+#define lws_pollfd pollfd
+#define LWS_POLLHUP (POLLHUP | POLLERR)
+#define LWS_POLLIN (POLLIN)
+#define LWS_POLLOUT (POLLOUT)
+#endif
+#endif
+
+pollup ==24 연결끊김
+lws_cancel_service() 즉시 시행
