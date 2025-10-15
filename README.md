@@ -149,4 +149,12 @@ struct lws_conn {
   if (!g_vh) return -1;
 
   return 0;
+
+
+
+
+
+
+
+  https://libwebsockets.org/lws-api-doc-main/html/md_READMEs_2README_8lifecycle.html#autotoc_md292 <- 이벤트 다루기
 }
